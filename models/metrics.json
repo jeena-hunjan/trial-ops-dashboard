@@ -1,0 +1,216 @@
+{
+  "snapshot_date": "27 November 2026",
+  "train_years": [
+    2010,
+    2016
+  ],
+  "test_years": [
+    2017,
+    2019
+  ],
+  "n_train": 1211,
+  "n_train_terminated": 101,
+  "n_test": 383,
+  "n_test_terminated": 52,
+  "train_prevalence": 0.0834,
+  "test_prevalence": 0.1358,
+  "main_features": [
+    "phase",
+    "sponsor_type",
+    "allocation",
+    "masking",
+    "intervention_model",
+    "primary_purpose",
+    "n_arms",
+    "has_dmc"
+  ],
+  "comparison_features": [
+    "phase",
+    "sponsor_type",
+    "allocation",
+    "masking",
+    "intervention_model",
+    "primary_purpose",
+    "n_arms",
+    "has_dmc",
+    "has_us_site",
+    "n_sites",
+    "n_countries"
+  ],
+  "results": {
+    "Baseline A: no skill": {
+      "cv_auroc": 0.5,
+      "cv_auroc_sd": 0.0,
+      "C": null,
+      "test_auroc": 0.5,
+      "test_auroc_ci95": [
+        0.5,
+        0.5
+      ],
+      "test_average_precision": 0.136,
+      "test_brier": 0.1201
+    },
+    "Baseline B: sponsor type only": {
+      "cv_auroc": 0.533,
+      "cv_auroc_sd": 0.024,
+      "C": null,
+      "test_auroc": 0.491,
+      "test_auroc_ci95": [
+        0.415,
+        0.563
+      ],
+      "test_average_precision": 0.135,
+      "test_brier": 0.1203
+    },
+    "Main model": {
+      "cv_auroc": 0.642,
+      "cv_auroc_sd": 0.052,
+      "C": 10,
+      "test_auroc": 0.576,
+      "test_auroc_ci95": [
+        0.495,
+        0.648
+      ],
+      "test_average_precision": 0.154,
+      "test_brier": 0.1203
+    },
+    "Comparison: main + site counts": {
+      "cv_auroc": 0.669,
+      "cv_auroc_sd": 0.023,
+      "C": 10,
+      "test_auroc": 0.535,
+      "test_auroc_ci95": [
+        0.452,
+        0.614
+      ],
+      "test_average_precision": 0.152,
+      "test_brier": 0.1228
+    }
+  },
+  "tree_model": {
+    "cv_auroc": 0.634,
+    "cv_auroc_sd": 0.051,
+    "kept": false
+  },
+  "calibration": {
+    "predicted": [
+      0.0164,
+      0.0527,
+      0.0833,
+      0.1093,
+      0.1724
+    ],
+    "observed": [
+      0.0649,
+      0.1053,
+      0.1558,
+      0.1974,
+      0.1558
+    ]
+  },
+  "top_odds_ratios": [
+    {
+      "feature": "allocation_NA",
+      "n_train_trials": 82,
+      "coefficient": 2.023,
+      "odds_ratio": 7.56
+    },
+    {
+      "feature": "intervention_model_PARALLEL",
+      "n_train_trials": 966,
+      "coefficient": 1.67,
+      "odds_ratio": 5.31
+    },
+    {
+      "feature": "masking_SINGLE",
+      "n_train_trials": 72,
+      "coefficient": -1.504,
+      "odds_ratio": 0.22
+    },
+    {
+      "feature": "primary_purpose_BASIC_SCIENCE",
+      "n_train_trials": 30,
+      "coefficient": 1.18,
+      "odds_ratio": 3.25
+    },
+    {
+      "feature": "masking_NONE",
+      "n_train_trials": 389,
+      "coefficient": -0.934,
+      "odds_ratio": 0.39
+    },
+    {
+      "feature": "intervention_model_CROSSOVER",
+      "n_train_trials": 123,
+      "coefficient": -0.863,
+      "odds_ratio": 0.42
+    },
+    {
+      "feature": "phase_PHASE3",
+      "n_train_trials": 622,
+      "coefficient": -0.782,
+      "odds_ratio": 0.46
+    },
+    {
+      "feature": "allocation_RANDOMIZED",
+      "n_train_trials": 1079,
+      "coefficient": -0.701,
+      "odds_ratio": 0.5
+    },
+    {
+      "feature": "masking_TRIPLE",
+      "n_train_trials": 149,
+      "coefficient": -0.661,
+      "odds_ratio": 0.52
+    },
+    {
+      "feature": "sponsor_type_Academic/other",
+      "n_train_trials": 459,
+      "coefficient": -0.484,
+      "odds_ratio": 0.62
+    }
+  ],
+  "input_options": {
+    "phase": [
+      "PHASE2",
+      "PHASE2_PHASE3",
+      "PHASE3"
+    ],
+    "sponsor_type": [
+      "Academic/other",
+      "Government",
+      "Industry"
+    ],
+    "allocation": [
+      "MISSING",
+      "NA",
+      "NON_RANDOMIZED",
+      "RANDOMIZED"
+    ],
+    "masking": [
+      "DOUBLE",
+      "MISSING",
+      "NONE",
+      "QUADRUPLE",
+      "SINGLE",
+      "TRIPLE"
+    ],
+    "intervention_model": [
+      "CROSSOVER",
+      "FACTORIAL",
+      "MISSING",
+      "PARALLEL",
+      "SINGLE_GROUP"
+    ],
+    "primary_purpose": [
+      "BASIC_SCIENCE",
+      "DIAGNOSTIC",
+      "HEALTH_SERVICES_RESEARCH",
+      "MISSING",
+      "OTHER",
+      "PREVENTION",
+      "SUPPORTIVE_CARE",
+      "TREATMENT"
+    ]
+  }
+}
