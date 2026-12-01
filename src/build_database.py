@@ -155,6 +155,9 @@ def write_database(trials, sponsors, sites, conditions):
     trials_df.to_sql("trials", conn, if_exists="append", index=False)
     pd.DataFrame(sites).to_sql("sites", conn, if_exists="append", index=False)
     pd.DataFrame(conditions).to_sql("conditions", conn, if_exists="append", index=False)
+    # Create the two views the dashboard reads (saved queries, not extra data)
+    for view_file in ["q00_trial_summary_view.sql", "q06a_stop_reasons_view.sql"]:
+        conn.executescript((ROOT / "sql" / view_file).read_text(encoding="utf-8"))
     conn.commit()
     return conn
 
