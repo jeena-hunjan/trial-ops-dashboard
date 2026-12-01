@@ -9,6 +9,13 @@ import streamlit as st
 # Readable names for the phase codes, used on screen only
 PHASE_LABELS = {"PHASE2": "Phase 2", "PHASE2_PHASE3": "Phase 2/3", "PHASE3": "Phase 3"}
 
+# Shown in captions; must match the date in README.md
+SNAPSHOT_DATE = "27 November 2026"
+
+# One fixed colour per status on every chart (colour-blind-safe blue/orange pair)
+STATUS_DOMAIN = ["Completed", "Terminated"]
+STATUS_COLOURS = ["#257de0", "#f47230"]
+
 # Paths built from this file's location, so they work on Windows and on Linux (Streamlit Cloud)
 ROOT = Path(__file__).resolve().parent.parent
 DB_PATH = ROOT / "data" / "trials.db"
@@ -48,4 +55,17 @@ def load_trial_summary():
     """One row per trial (the trial_summary view), plus a readable phase label."""
     df = read_table("SELECT * FROM trial_summary")
     df["phase_label"] = df["phase"].map(PHASE_LABELS)
+    df["status_label"] = df["overall_status"].str.title()  # COMPLETED -> Completed
     return df
+
+
+@st.cache_data
+def load_stop_reasons():
+    """One row per terminated trial with its reason category (the stop_reasons view)."""
+    return read_table("SELECT * FROM stop_reasons")
+
+
+@st.cache_data
+def load_sites():
+    """One row per trial site: which trial it belongs to and its country."""
+    return read_table("SELECT nct_id, country FROM sites")
