@@ -1,6 +1,4 @@
 -- Question: what is the median time from start to completion, in months, for each phase?
--- Result: median 18.1 months for Phase 2, 21.5 for Phase 3 and 26.9 for Phase 2/3 (1,574 trials
--- with an actual completion date); matches the pandas median of the same data.
 
 WITH durations AS (
     SELECT

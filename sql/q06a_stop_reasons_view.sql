@@ -1,9 +1,4 @@
 -- Question: which category does each terminated trial's free-text stop reason fall into?
--- Result: one row per terminated trial (153), each with one reason_group.
--- Changed from the plan after reading all 153 real reasons. The first match wins, so the order is
--- Recruitment > Business > Efficacy > Safety: many business stops say "not related to safety" and
--- some futility stops say "no safety findings", which the plan's order labelled Safety. A few
--- common wordings were also added. Known miss: one "no safety data collected" stop is in Safety.
 
 DROP VIEW IF EXISTS stop_reasons;
 

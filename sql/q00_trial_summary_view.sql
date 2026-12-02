@@ -1,6 +1,4 @@
 -- Question: one row per trial with everything the dashboard and model need.
--- Result: 1,594 rows (one per trial, so the joins add no duplicates); 1,574 have a duration
--- (median 21 months) and 93 list no sites.
 
 DROP VIEW IF EXISTS trial_summary;
 

@@ -1,8 +1,5 @@
 -- Question: how does final enrolment compare between completed and terminated trials, and how
 -- many finished trials still report an estimated (not actual) enrolment?
--- Result: terminated trials have the higher MEAN (451 vs 393) only because of a few huge trials;
--- half of them (77 of 153) enrolled under 50, vs 382 of 1,441 completed. 21 finished trials
--- still say ESTIMATED.
 
 SELECT
     overall_status,

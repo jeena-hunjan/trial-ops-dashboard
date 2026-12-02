@@ -1,6 +1,4 @@
 -- Question: what share of trials were terminated, by phase and sponsor type?
--- Result: the large groups sit between 7% and 11% (e.g. Phase 3 industry 9.0% of 565); the
--- highest rates (Government Phase 2 19.2%, Phase 2/3 industry 18.2%) rest on only 26 and 11 trials.
 
 SELECT
     t.phase,

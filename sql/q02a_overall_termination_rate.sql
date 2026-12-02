@@ -1,5 +1,4 @@
 -- Question: what share of all trials were terminated?
--- Result: 153 of 1,594 trials (9.6%) were terminated.
 
 SELECT
     COUNT(*) AS n_trials,

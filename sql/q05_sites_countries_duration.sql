@@ -1,6 +1,4 @@
 -- Question: within each phase, do trials with more sites run longer?
--- Result: no: within Phase 2 and Phase 3, single-site trials have the longest medians (23.0 and
--- 27.0 months); multi-site bands run 15-23 months. Phase 2/3 bands above 10 sites hold 1-2 trials.
 
 WITH site_counts AS (
     SELECT nct_id, COUNT(*) AS n_sites, COUNT(DISTINCT country) AS n_countries

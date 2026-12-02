@@ -1,7 +1,5 @@
 -- Question: for each start year, what is the termination rate, how did it change from the
 -- previous year, and what is the running total of trials?
--- Result: rates sit between 5.6% and 11.2% except 2018 (21.1%, 27 of 128), where business
--- cancellations cluster (Sanofi 6 trials, Allergan 3); 2018 falls in the model's test years.
 
 WITH yearly AS (
     SELECT
