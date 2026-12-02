@@ -3,8 +3,6 @@
 The allowed and banned lists follow CLAUDE.md section 12 (leakage rules).
 """
 
-from src.db import read_table
-
 TARGET = "terminated"
 
 # Known when a trial starts (section 12.2)
@@ -27,6 +25,7 @@ TEST_YEARS = (2017, 2019)
 
 def load_model_data():
     """One row per trial with only the allowed columns, start_year and the target."""
+    from src.db import read_table  # imported here, so scripts that only need the lists above skip Streamlit
     columns = CATEGORICAL + NUMERIC + SITE_COUNTS + SITE_FLAGS + ["start_year", TARGET]
     df = read_table(f"SELECT {', '.join(columns)} FROM trial_summary")
     df[CATEGORICAL] = df[CATEGORICAL].fillna("MISSING")  # a missing design value becomes its own category
