@@ -105,16 +105,4 @@ with col2:
     st.caption("Above 1 = higher odds of termination, below 1 = lower. Associations, not causes. Only features "
                "with at least 30 training trials are shown. Number of arms is per standard deviation.")
 
-with st.expander("Limitations"):
-    st.markdown(f"""
-- Public registry data, self-reported by sponsors; fields can be missing or inconsistent.
-- Only the latest version of each record is available, so some fields are final values, not start values.
-- Start years limited to 2010–2019, so that recent trials still running are not left out unevenly.
-- Withdrawn (91) and Unknown-status (244) trials are excluded, which changes the termination rate.
-- Small test set: only {m['n_test_terminated']} terminated trials, so the AUROC interval is wide and includes 0.5.
-- The termination rate was higher in the test years ({m['test_prevalence']:.1%}) than in training
-  ({train_rate:.1%}), so predicted risks are too low overall.
-- Site and country counts are left out of the main model because they come from the final record.
-- One therapeutic area (diabetes and obesity); results may not apply elsewhere.
-- Associations only, not causes. Not a clinical or operational decision tool.
-""")
+st.caption("Full limitations, including excluded trials and data caveats, are in the project README.")
